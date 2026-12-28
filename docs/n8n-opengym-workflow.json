@@ -1,22 +1,74 @@
 {
-  "name": "Importar Treino para openGym",
+  "name": "Auto-Importar Treinos do GitHub para openGym",
   "nodes": [
     {
       "parameters": {
-        "httpMethod": "POST",
-        "path": "opengym-import",
-        "responseMode": "lastNode",
+        "owner": {
+          "__rl": true,
+          "value": "matheusgabsilva",
+          "mode": "name"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "treinos",
+          "mode": "name"
+        },
+        "events": [
+          "push"
+        ],
         "options": {}
       },
-      "id": "a1b2c3d4-0001-4000-8000-000000000001",
-      "name": "Webhook",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
+      "id": "b1b2c3d4-0001-4000-8000-000000000001",
+      "name": "GitHub Trigger",
+      "type": "n8n-nodes-base.githubTrigger",
+      "typeVersion": 1,
       "position": [
-        200,
+        140,
         300
       ],
-      "webhookId": "opengym-import-webhook"
+      "webhookId": "github-treinos-push"
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $input.first().json.body || $input.first().json;\nconst commits = Array.isArray(payload.commits) ? payload.commits : [];\nconst ref = payload.after || payload.ref || 'main';\n\nconst files = new Set();\nfor (const c of commits) {\n  for (const f of [...(c.added || []), ...(c.modified || [])]) {\n    if (typeof f === 'string' && /^outputs\\/.*\\.json$/i.test(f)) {\n      files.add(f);\n    }\n  }\n}\n\nif (files.size === 0) {\n  return [];\n}\n\nreturn Array.from(files).map(filePath => ({\n  json: { filePath, ref }\n}));\n"
+      },
+      "id": "b1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Filtrar JSONs em outputs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        360,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "get",
+        "owner": {
+          "__rl": true,
+          "value": "matheusgabsilva",
+          "mode": "name"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "treinos",
+          "mode": "name"
+        },
+        "filePath": "={{ $json.filePath }}",
+        "asBinaryProperty": false,
+        "additionalParameters": {
+          "reference": "={{ $json.ref }}"
+        }
+      },
+      "id": "b1b2c3d4-0003-4000-8000-000000000003",
+      "name": "GitHub Baixar Arquivo",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1,
+      "position": [
+        580,
+        300
+      ]
     },
     {
       "parameters": {
@@ -38,12 +90,12 @@
         },
         "options": {}
       },
-      "id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "id": "b1b2c3d4-0004-4000-8000-000000000004",
       "name": "Config",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        420,
+        800,
         300
       ]
     },
@@ -62,25 +114,25 @@
         },
         "options": {}
       },
-      "id": "a1b2c3d4-0003-4000-8000-000000000003",
+      "id": "b1b2c3d4-0005-4000-8000-000000000005",
       "name": "GET Estado Atual",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        640,
+        1020,
         300
       ]
     },
     {
       "parameters": {
-        "jsCode": "const rawInput = $('Webhook').first().json;\nconst plan = rawInput.body && typeof rawInput.body === 'object' ? rawInput.body : rawInput;\nconst current = $input.first().json;\n\nif (!plan || !Array.isArray(plan.routines)) {\n  throw new Error('JSON de treino inválido: campo \"routines\" não encontrado.');\n}\n\nif (!current || !current.state) {\n  throw new Error('Perfil ainda não sincronizado no servidor openGym (state vazio).');\n}\n\nconst state = JSON.parse(JSON.stringify(current.state));\nstate.routines = Array.isArray(state.routines) ? state.routines : [];\nstate.customEx = Array.isArray(state.customEx) ? state.customEx : [];\n\nconst uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);\n\n// 1. Mescla exercícios personalizados (se existirem no plano)\nconst exIdMap = {};\nfor (const c of (plan.customEx || [])) {\n  const existing = state.customEx.find(\n    x => (x.n || '').toLowerCase() === (c.n || '').toLowerCase() && x.bp === c.bp\n  );\n  if (existing) {\n    exIdMap[c.id] = existing.id;\n  } else {\n    const newId = uid();\n    exIdMap[c.id] = newId;\n    state.customEx.push({ ...c, id: newId, custom: true });\n  }\n}\n\n// 2. Adiciona as rotinas novas com IDs novos, sem apagar rotinas existentes nem alterar state.week\nlet added = 0;\nfor (const r of plan.routines) {\n  if (!r || !Array.isArray(r.ex) || r.ex.length === 0) continue;\n  state.routines.push({\n    id: uid(),\n    name: r.name || 'Treino importado',\n    ...(r.emoji ? { emoji: r.emoji } : {}),\n    ...(r.note ? { note: r.note } : {}),\n    ex: r.ex.map(e => ({ ...e, id: exIdMap[e.id] || e.id }))\n  });\n  added++;\n}\n\nif (added === 0) {\n  throw new Error('Nenhuma rotina válida com exercícios foi encontrada no plano.');\n}\n\nreturn [{\n  json: {\n    state,\n    baseRev: current.rev,\n    addedRoutines: added\n  }\n}];\n"
+        "jsCode": "const ghItem = $('GitHub Baixar Arquivo').item.json;\nlet plan;\n\nif (typeof ghItem.content === 'string') {\n  const decoded = Buffer.from(ghItem.content.replace(/\\n/g, ''), 'base64').toString('utf8');\n  plan = JSON.parse(decoded);\n} else if (Array.isArray(ghItem.routines)) {\n  plan = ghItem;\n} else {\n  throw new Error('Não foi possível ler o conteúdo JSON do arquivo no GitHub.');\n}\n\nconst current = $input.item.json;\n\nif (!plan || !Array.isArray(plan.routines)) {\n  throw new Error('JSON de treino inválido: campo \"routines\" não encontrado.');\n}\n\nif (!current || !current.state) {\n  throw new Error('Perfil ainda não sincronizado no servidor openGym (state vazio).');\n}\n\nconst state = JSON.parse(JSON.stringify(current.state));\nstate.routines = Array.isArray(state.routines) ? state.routines : [];\nstate.customEx = Array.isArray(state.customEx) ? state.customEx : [];\n\nconst uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);\n\n// 1. Mescla exercícios personalizados (se existirem no plano)\nconst exIdMap = {};\nfor (const c of (plan.customEx || [])) {\n  const existing = state.customEx.find(\n    x => (x.n || '').toLowerCase() === (c.n || '').toLowerCase() && x.bp === c.bp\n  );\n  if (existing) {\n    exIdMap[c.id] = existing.id;\n  } else {\n    const newId = uid();\n    exIdMap[c.id] = newId;\n    state.customEx.push({ ...c, id: newId, custom: true });\n  }\n}\n\n// 2. Adiciona as rotinas novas com IDs novos, sem apagar rotinas existentes nem alterar state.week\nlet added = 0;\nfor (const r of plan.routines) {\n  if (!r || !Array.isArray(r.ex) || r.ex.length === 0) continue;\n  state.routines.push({\n    id: uid(),\n    name: r.name || 'Treino importado',\n    ...(r.emoji ? { emoji: r.emoji } : {}),\n    ...(r.note ? { note: r.note } : {}),\n    ex: r.ex.map(e => ({ ...e, id: exIdMap[e.id] || e.id }))\n  });\n  added++;\n}\n\nif (added === 0) {\n  throw new Error('Nenhuma rotina válida com exercícios foi encontrada no plano.');\n}\n\nreturn [{\n  json: {\n    state,\n    baseRev: current.rev,\n    addedRoutines: added,\n    file: $('Filtrar JSONs em outputs').item.json.filePath\n  }\n}];\n"
       },
-      "id": "a1b2c3d4-0004-4000-8000-000000000004",
+      "id": "b1b2c3d4-0006-4000-8000-000000000006",
       "name": "Mesclar Rotinas",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        860,
+        1240,
         300
       ]
     },
@@ -106,18 +158,40 @@
         "jsonBody": "={{ JSON.stringify({ state: $json.state, baseRev: $json.baseRev }) }}",
         "options": {}
       },
-      "id": "a1b2c3d4-0005-4000-8000-000000000005",
+      "id": "b1b2c3d4-0007-4000-8000-000000000007",
       "name": "PUT Atualizar openGym",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1080,
+        1460,
         300
       ]
     }
   ],
   "connections": {
-    "Webhook": {
+    "GitHub Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filtrar JSONs em outputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtrar JSONs em outputs": {
+      "main": [
+        [
+          {
+            "node": "GitHub Baixar Arquivo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub Baixar Arquivo": {
       "main": [
         [
           {
@@ -167,6 +241,6 @@
     "executionOrder": "v1"
   },
   "meta": {
-    "templateCredsSetupCompleted": true
+    "templateCredsSetupCompleted": false
   }
 }
