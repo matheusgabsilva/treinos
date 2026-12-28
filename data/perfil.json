@@ -1,0 +1,38 @@
+{
+  "idioma": "pt-BR",
+  "objetivo_atual": "manter uma rotina Full Body equilibrada em três dias por semana; não inferir objetivos adicionais",
+  "agenda_preferida": {
+    "1": "segunda-feira",
+    "3": "quarta-feira",
+    "5": "sexta-feira"
+  },
+  "inicio_da_sessao": {
+    "exercicio": "Caminhada Na Esteira",
+    "id_opengym": "2259",
+    "duracao_minutos": 15,
+    "velocidade_km_h": 5
+  },
+  "prescricao_padrao_para_exercicios_de_forca": {
+    "series": 3,
+    "repeticoes": 12
+  },
+  "preferencias_de_exercicio": {
+    "priorizar": ["máquinas"],
+    "revezar_quando_caber": ["máquinas", "cabos/crossover", "halteres"],
+    "excluir": [
+      "levantamento terra/deadlift",
+      "elevação pélvica/hip thrust",
+      "exercícios abdominais diretos"
+    ],
+    "notas": [
+      "A cadeira abdutora foi aprovada para o Full Body C.",
+      "Cadeira flexora aparece em A e B no plano atual; evitar repeti-la também em C.",
+      "Desenvolvimento de ombros sentado na máquina é o nome aprovado no openGym para o exercício B."
+    ]
+  },
+  "regras_de_segurança": [
+    "Não diagnosticar nem presumir condição clínica.",
+    "Se o usuário relatar dor atual, limitação nova ou piora de sintomas, não montar substituição terapêutica; pedir orientação profissional ou esclarecer a restrição antes de selecionar movimentos dependentes dela.",
+    "Não aumentar volume semanal sem mostrar a sobreposição com o plano atual."
+  ]
+}

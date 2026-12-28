@@ -1,0 +1,85 @@
+{
+  "opengym_plan": 1,
+  "exported": "2026-12-10",
+  "name": "Full Body Extras D e E (10-13/dez)",
+  "unit": "kg",
+  "week": {},
+  "routines": [
+    {
+      "id": "full-body-d-extra-20261210",
+      "name": "Full Body D (Extra)",
+      "ex": [
+        {
+          "id": "2259",
+          "sets": 1,
+          "mode": "cardio",
+          "min": 15,
+          "speed": 5
+        },
+        {
+          "id": "0743",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "1030",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "2661",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0584",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "2289",
+          "sets": 3,
+          "reps": 12
+        }
+      ]
+    },
+    {
+      "id": "full-body-e-extra-20261210",
+      "name": "Full Body E (Extra)",
+      "ex": [
+        {
+          "id": "2259",
+          "sets": 1,
+          "mode": "cardio",
+          "min": 15,
+          "speed": 5
+        },
+        {
+          "id": "0586",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0598",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "8141",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0673",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0602",
+          "sets": 3,
+          "reps": 12
+        }
+      ]
+    }
+  ]
+}

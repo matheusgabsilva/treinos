@@ -1,0 +1,153 @@
+{
+  "opengym_plan": 1,
+  "exported": "2026-12-14",
+  "name": "Treino ABC Clássico (5-6x/sem)",
+  "unit": "kg",
+  "week": {},
+  "routines": [
+    {
+      "id": "abc-a-peito-ombro-triceps-20261214-v1",
+      "name": "Treino A (Peito, Ombros e Tríceps)",
+      "ex": [
+        {
+          "id": "2259",
+          "sets": 1,
+          "mode": "cardio",
+          "min": 15,
+          "speed": 5
+        },
+        {
+          "id": "0576",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "1289",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "3359",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "1454",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0396",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0591",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0200",
+          "sets": 3,
+          "reps": 12
+        }
+      ]
+    },
+    {
+      "id": "abc-b-costas-biceps-20261214-v1",
+      "name": "Treino B (Costas e Bíceps)",
+      "ex": [
+        {
+          "id": "2259",
+          "sets": 1,
+          "mode": "cardio",
+          "min": 15,
+          "speed": 5
+        },
+        {
+          "id": "2291",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "1350",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0673",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0602",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0573",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "4336",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0447",
+          "sets": 3,
+          "reps": 12
+        }
+      ]
+    },
+    {
+      "id": "abc-c-pernas-20261214-v1",
+      "name": "Treino C (Pernas)",
+      "ex": [
+        {
+          "id": "2259",
+          "sets": 1,
+          "mode": "cardio",
+          "min": 15,
+          "speed": 5
+        },
+        {
+          "id": "0743",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0739",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0585",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0599",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0586",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0597",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0594",
+          "sets": 3,
+          "reps": 12
+        }
+      ]
+    }
+  ]
+}

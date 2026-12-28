@@ -1,0 +1,9 @@
+{
+  "name": "opengym-treinador-pessoal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-plan.mjs",
+    "search": "node scripts/search-exercises.mjs"
+  }
+}

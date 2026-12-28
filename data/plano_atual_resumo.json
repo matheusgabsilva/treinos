@@ -1,0 +1,186 @@
+{
+  "tipo": "referencia_de_contexto_nao_importavel",
+  "origem": "Export opengym-plan-2026-12-03.json fornecido pelo usuário",
+  "data_do_plano": "2026-12-03",
+  "agenda": {
+    "1": [
+      "Full Body A"
+    ],
+    "3": [
+      "Full Body B"
+    ],
+    "5": [
+      "Full Body C"
+    ]
+  },
+  "rotinas": [
+    {
+      "nome": "Full Body A",
+      "exercicios": [
+        {
+          "id": "2259",
+          "nome": "walking on treadmill",
+          "modo": "cardio",
+          "sets": 1,
+          "min": 15,
+          "velocidade_km_h": 5
+        },
+        {
+          "id": "0739",
+          "nome": "sled 45° leg press",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0576",
+          "nome": "lever chest press",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "2291",
+          "nome": "cable wide grip lat pulldown",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0599",
+          "nome": "lever seated leg curl",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0334",
+          "nome": "dumbbell lateral raise",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "mx66zhujnebeo",
+          "nome": "Tríceps pulley no cabo com corda",
+          "personalizado": true,
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0594",
+          "nome": "lever seated calf raise",
+          "sets": 3,
+          "reps": 12
+        }
+      ]
+    },
+    {
+      "nome": "Full Body B",
+      "exercicios": [
+        {
+          "id": "2259",
+          "nome": "walking on treadmill",
+          "modo": "cardio",
+          "sets": 1,
+          "min": 15,
+          "velocidade_km_h": 5
+        },
+        {
+          "id": "0585",
+          "nome": "lever leg extension",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "1289",
+          "nome": "dumbbell one arm incline chest press",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "1350",
+          "nome": "lever seated row",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0599",
+          "nome": "lever seated leg curl",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "1454",
+          "nome": "lever seated shoulder press",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "4336",
+          "nome": "lever biceps curl",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0591",
+          "nome": "lever overhand triceps dip",
+          "sets": 3,
+          "reps": 12
+        }
+      ]
+    },
+    {
+      "nome": "Full Body C",
+      "exercicios": [
+        {
+          "id": "2259",
+          "nome": "walking on treadmill",
+          "modo": "cardio",
+          "sets": 1,
+          "min": 15,
+          "velocidade_km_h": 5
+        },
+        {
+          "id": "2951",
+          "nome": "lever horizontal leg press",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "3359",
+          "nome": "cable standing chest press",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "1047",
+          "nome": "cable close grip front lat pulldown",
+          "sets": 3,
+          "reps": 12,
+          "nota": "Usar pegador triângulo."
+        },
+        {
+          "id": "0597",
+          "nome": "lever seated hip abduction",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "5656",
+          "nome": "cable standing face pull (with rope)",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0447",
+          "nome": "ez barbell curl",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "id": "0573",
+          "nome": "lever back extension",
+          "sets": 3,
+          "reps": 12
+        }
+      ]
+    }
+  ],
+  "observacao": "Rotinas vazias do export original foram omitidas. Este resumo serve apenas como contexto e não deve ser importado no openGym."
+}
